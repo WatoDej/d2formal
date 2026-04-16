@@ -57,7 +57,7 @@ one sig AdminRole, SalespersonRole extends Role{}
 
 
 /*Permissions*/
-one sig Ban/*bans customers*/, Lease/*rents something to a customer*/, Change/*modifies customer tier*/, Cancel /*cancels membership*/, MoveVehicle/*relocates vehicle*/,  extends Permission{}
+one sig Ban/*bans customers*/, Lease/*rents something to a customer*/, Change/*modifies customer tier*/, Cancel /*cancels membership*/, MoveVehicle/*relocates vehicle*/, Return /*log customer return into system*/, Delegate/*Allow additional roles to other roles*/  extends Permission{}
 
 /*Operations*/
 abstract sig OpTag{} /**/
@@ -66,5 +66,16 @@ one sig Stutter, RentVehicle, ReturnVehicle, RelocateVehicle, ChangeMembership, 
 one sig System {
 	var witness: seq OpTag /*Taking from the example given*/
 }
+
+/*Functions, mapped to each Permission to ensure that Roles need Permissions to do work*/
+
+fun rentvehicle[]
+
+//Facts
+
+fact banned_cant_rent{
+	let c : Cust
+	}
+
 
 
